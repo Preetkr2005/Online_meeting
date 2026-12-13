@@ -55,6 +55,8 @@ function Meeting() {
     const username = localStorage.getItem("username");
     const navigate = useNavigate();
 
+    const API_URL = import.meta.env.VITE_API_URL;
+
 
     // WebRTC hook
     const {

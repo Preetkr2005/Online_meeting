@@ -9,6 +9,8 @@ import socket from '../socket'
 
 function Join_meeting() {
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   const [meetingCode, setMeetingCode] = useState("")
   const navigate = useNavigate()
   const username = localStorage.getItem("username")
@@ -17,7 +19,7 @@ function Join_meeting() {
 
     e.preventDefault();
 
-    const response = await axios.post("http://localhost:3000/api/Join_meeting",{
+    const response = await axios.post(`${API_URL}/api/Join_meeting`,{
       meetingCode: meetingCode,
     })
 

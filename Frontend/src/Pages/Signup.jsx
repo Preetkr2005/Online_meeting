@@ -9,13 +9,15 @@ function SignupPage() {
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
 
     try{
-      const response = await axios.post("http://localhost:3000/api/signup",{
+      const response = await axios.post(`${API_URL}/api/signup`,{
 
       email: email,
       username: username,

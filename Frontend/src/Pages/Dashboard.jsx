@@ -7,6 +7,8 @@ function Dashboard() {
 
   const navigate = useNavigate()
 
+  const API_URL = import.meta.env.VITE_API_URL
+
   const username = localStorage.getItem("username")
  
   const joinMeeting = async () => {
@@ -17,7 +19,7 @@ function Dashboard() {
 
   const newMeeting = async () => {
 
-    let response = await axios.post("http://localhost:3000/api/meeting", 
+    let response = await axios.post(`${API_URL}/api/meeting`, 
       {
 
         username: username
