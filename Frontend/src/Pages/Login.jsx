@@ -16,7 +16,7 @@ function LoginPage() {
 
       try{
 
-        const response = await axios.post(`${API_URL}http://localhost:3000/api/login`,
+        const response = await axios.post(`${API_URL}/api/login`,
           {
             username: username,
             password: password
