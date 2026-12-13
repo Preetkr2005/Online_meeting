@@ -18,9 +18,11 @@ const port = 3000;
 
 const server = http.createServer(app);
 
+const frontendOrigin = process.env.CLIENT_URL || "http://localhost:5173"
+
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: frontendOrigin,
         methods: ["GET", "POST"]
     }
 });
@@ -292,7 +294,7 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        server.listen(port, () => {
+        server.listen(port, "0.0.0.0", () => {
             console.log(`Server running on port ${port}`);
         });
 
