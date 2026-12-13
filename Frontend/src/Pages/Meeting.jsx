@@ -15,7 +15,7 @@ import {
 
 import { useState, useEffect, useRef } from "react";
 import socket from "../socket";
-import Toast from "../Components/toast";
+import Toast from "../Components/Toast";
 import useWebRTC from "../webRtc/UseWebRtc";
 
 
