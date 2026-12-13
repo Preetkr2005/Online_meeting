@@ -1,9 +1,11 @@
+import "dotenv/config"
+
 import express from "express";
 import CORS from "cors";
 import connectDB from "./config/db.js";
 import http from "http";
 import { Server } from "socket.io";
-import crypto from "crypto";
+import crypto from "crypto";    
 
 import { login, signup } from "./controllers/authControllers.js";
 import Meeting from "./models/Meeting_schema.js";
@@ -286,8 +288,18 @@ socket.on("join_meeting", ({ meetingCode, username }) => {
 // START SERVER
 // ======================================
 
-server.listen(port, () => {
+const startServer = async () => {
+    try {
+        await connectDB();
 
-    console.log(`Server running on port ${port}`);
+        server.listen(port, () => {
+            console.log(`Server running on port ${port}`);
+        });
 
-});
+    } catch (error) {
+        console.log("Server startup failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();

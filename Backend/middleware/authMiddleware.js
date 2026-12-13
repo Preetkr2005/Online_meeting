@@ -14,7 +14,7 @@ const authenticateUser = (req,res,next) => {
 
     try{
 
-        const decoded = jwt.verify(token, "mysecretkey");
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
         req.userId = decoded.userId
 

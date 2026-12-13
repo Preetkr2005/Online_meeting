@@ -1,17 +1,24 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
+import dotenv from "dotenv";
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/ONLINE_MEETING"
+dotenv.config({
+    path: new URL("../.env", import.meta.url)
+});
 
-const connectDB = main()
-  .then(() => {
-    console.log("connection success");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
+const ATLAS_URL = process.env.ATLASDB_URL;
 
-async function main() {
-  await mongoose.connect(MONGO_URL);
-}
+const connectDB = async () => {
+    try {
+        console.log("Connecting to MongoDB Atlas...");
 
-export default connectDB
+        await mongoose.connect(ATLAS_URL);
+
+        console.log("MongoDB Atlas connected successfully!");
+
+    } catch (error) {
+        console.log("Database connection failed:", error.message);
+        throw error;
+    }
+};
+
+export default connectDB;
