@@ -30,31 +30,69 @@
     color: #A7ADBB;
 }
 
-/* Video area */
+
+/* ========================= */
+/* VIDEO SECTION             */
+/* ========================= */
 .video {
-    display: flex;
-    gap: 3rem;
-    margin-top: 5rem;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
+
+    justify-content: center;
+    align-content: center;
+
+    gap: 24px;
+    padding: 2rem;
+    box-sizing: border-box;
 }
 
 #video1,
-#video2 {
-    width: 320px;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.video-participant {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
 
+    background: #1B1F2A;
     border: 1px solid #343A49;
-    border-radius: 16px;
-    background-color: #1B1F2A;
+    border-radius: 18px;
+
+    overflow: hidden;
 }
 
-#video1 video{
+#video1 video,
+.video-participant video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 16px;
+    display: block;
+}
+
+#video1 p,
+.video-participant p {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+
+    margin: 0;
+    padding: 7px 12px;
+
+    color: white;
+    font-size: 13px;
+
+    background: rgba(15, 17, 23, 0.8);
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .video {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1rem;
+        gap: 16px;
+    }
 }
 
 /* Bottom controls */
