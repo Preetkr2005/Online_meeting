@@ -1,4 +1,4 @@
-import {Routes, Route} from "react-router-dom"
+import {Routes, Route,Navigate} from "react-router-dom"
 import Dashboard from "./Pages/Dashboard";
 import SignupPage from "./Pages/Signup";
 import LoginPage from "./Pages/Login"
@@ -10,6 +10,7 @@ function App() {
   return (
 
     <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/signup" element={<SignupPage />}/>
       <Route path="/login" element={<LoginPage />}/>
       
